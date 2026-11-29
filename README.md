@@ -124,7 +124,7 @@ See the dataset repository for details and download instructions. The dataset is
 
 ## Acknowledgement
 
-We thank the authors and maintainers of [Segment Anything (SAM)](https://github.com/facebookresearch/segment-anything), [DINOv2](https://github.com/facebookresearch/dinov2), [DPT](https://github.com/isl-org/DPT), and [Depth Anything V2](https://github.com/DepthAnything/Depth-Anything-V2) for making their research and implementations publicly available. MARS builds on SAM image-encoding components, DINOv2 transformer building blocks, and DPT-related dense-prediction components. We also thank the creators of the datasets used in our evaluations for supporting reproducible segmentation research.
+We thank the authors and maintainers of [Segment Anything (SAM)](https://github.com/facebookresearch/segment-anything), [DINOv3](https://github.com/facebookresearch/dinov3), [DPT](https://github.com/isl-org/DPT), and [Depth Anything V2](https://github.com/DepthAnything/Depth-Anything-V2) for making their research and implementations publicly available. We also thank the creators of the datasets used in our evaluations for supporting reproducible segmentation research.
 
 ## Citation
 
