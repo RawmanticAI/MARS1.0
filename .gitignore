@@ -1,0 +1,22 @@
+__pycache__/
+.pytest_cache/
+.test-tmp/
+*.egg-info/
+*.pth
+*.pt
+*.safetensors
+build/
+dist/
+outputs/
+.ipynb_checkpoints/
+*.onnx
+*.onnx.data
+.test-*/
+
+# Internal development files
+/README_DEV.md
+/tests/
+/mars/evaluation.py
+/scripts/evaluate_samhq.py
+/scripts/prepare_checkpoint.py
+/DebugNotes/
