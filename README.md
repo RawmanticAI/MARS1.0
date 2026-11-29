@@ -122,6 +122,10 @@ The export creates `encoder.onnx` for image feature extraction and `decoder.onnx
 
 See the dataset repository for details and download instructions. The dataset is not required for single-image prediction.
 
+## License
+
+MARS code is released under the [Apache License 2.0](LICENSE). Third-party components retain their respective licenses.
+
 ## Acknowledgement
 
 We thank the authors and maintainers of [Segment Anything (SAM)](https://github.com/facebookresearch/segment-anything), [DINOv3](https://github.com/facebookresearch/dinov3), [DPT](https://github.com/isl-org/DPT), and [Depth Anything V2](https://github.com/DepthAnything/Depth-Anything-V2) for making their research and implementations publicly available. We also thank the creators of the datasets used in our evaluations for supporting reproducible segmentation research.
