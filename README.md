@@ -1,6 +1,25 @@
-# MARS
+# MARS: Segment Anything via Correspondence Matching
 
-MARS segments objects from positive point prompts. It combines image features at the selected points with a joint ViT-DPT decoder to predict an object mask.
+[Yufei Deng](https://dyfffffer.github.io/), [Youmin Zhang](https://youmi-zym.github.io/), Junchao Yuan, Chenyang Fu, Yuchen Wan, [Rong Xiao](https://ai.scu.edu.cn/info/1238/1163.htm), [Fabio Tosi](https://fabiotosi92.github.io/), [Matteo Poggi](https://mattpoggi.github.io/)
+
+Sichuan University · RAWMANTIC · Tianjin University · University of Electronic Science and Technology of China · University of Bologna
+
+[[Project Page](https://dyfffffer.github.io/mars/)] [[Demo](https://mars.raw3d.xyz/)] [[Model Checkpoint](https://huggingface.co/RawmanticAI/MARS1.0)] [[Dataset](https://github.com/Rawmantic/Dataset3D)] [[Official Website](https://raw3d.xyz/)] [[Citation](#citation)]
+
+![MARS architecture: frozen SAM image features, feature fusion, visual prompts, and a joint ViT-DPT decoder](https://dyfffffer.github.io/mars/assets/images/MARS.webp)
+
+**MARS** is a promptable image segmentation model that turns positive point prompts into **visual correspondences**. Rather than using a point only as a location, MARS pairs its position with image features sampled at that location. A ViT jointly processes these visual prompts and image tokens, and a DPT head decodes the resulting features into an object mask. A frozen SAM image encoder supplies image features, while a convolutional feature-fusion branch preserves local RGB detail.
+
+MARS is trained on **MARSET**, a synthetic segmentation dataset with **1.04 million high-resolution images** and **34.33 million image–mask pairs**. Rendered images and masks are aligned at the pixel level, providing supervision for detailed boundaries, thin foreground structures, and interior openings. The project page shows how changing training data affects the predicted masks, alongside zero-shot, cross-domain, and one-shot evaluations.
+
+### Highlights
+
+- **Appearance-aware point prompts.** Use the visual evidence at positive points to identify the target across the image.
+- **Fine-grained mask prediction.** Combine local RGB detail with correspondence matching to recover object parts and preserve background gaps.
+- **Evaluation beyond generic objects.** The paper evaluates MARS on COCO 2017, COCONut-S, LVIS v1, and HQSeg-44K, as well as specialized domains and one-shot PerSeg segmentation.
+- **Practical inference interfaces.** This release includes a Python predictor, a command-line interface, an interactive notebook, and optional ONNX export.
+
+The interfaces below predict one target object from one or more positive points inside that object. See the [project page](https://dyfffffer.github.io/mars/) for the method, qualitative comparisons, and evaluation results.
 
 ## Installation
 
@@ -102,3 +121,21 @@ The export creates `encoder.onnx` for image feature extraction and `decoder.onnx
 [Dataset repository](https://github.com/Rawmantic/Dataset3D)
 
 See the dataset repository for details and download instructions. The dataset is not required for single-image prediction.
+
+## Acknowledgement
+
+We thank the authors and maintainers of [Segment Anything (SAM)](https://github.com/facebookresearch/segment-anything), [DINOv2](https://github.com/facebookresearch/dinov2), [DPT](https://github.com/isl-org/DPT), and [Depth Anything V2](https://github.com/DepthAnything/Depth-Anything-V2) for making their research and implementations publicly available. MARS builds on SAM image-encoding components, DINOv2 transformer building blocks, and DPT-related dense-prediction components. We also thank the creators of the datasets used in our evaluations for supporting reproducible segmentation research.
+
+## Citation
+
+If you use MARS in your research, please reference the project with the following BibTeX entry. Dataset-specific citation information is available in the [dataset repository](https://github.com/Rawmantic/Dataset3D).
+
+```bibtex
+@misc{deng_mars,
+  title = {MARS: Segment Anything via Correspondence Matching},
+  author = {Deng, Yufei and Zhang, Youmin and Yuan, Junchao and Fu, Chenyang and Wan, Yuchen and Xiao, Rong and Tosi, Fabio and Poggi, Matteo},
+  url = {https://dyfffffer.github.io/mars/},
+  note = {Manuscript}
+}
+```
+
