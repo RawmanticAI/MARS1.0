@@ -99,4 +99,6 @@ The export creates `encoder.onnx` for image feature extraction and `decoder.onnx
 
 ## Dataset
 
-MARSET contains high-resolution images with instance-level segmentation annotations. Download information will be added when available. The dataset is not required for single-image prediction.
+[Dataset repository](https://github.com/Rawmantic/Dataset3D)
+
+See the dataset repository for details and download instructions. The dataset is not required for single-image prediction.
