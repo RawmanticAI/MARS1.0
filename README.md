@@ -2,7 +2,7 @@
 
 [Yufei Deng](https://dyfffffer.github.io/), [Youmin Zhang](https://youmi-zym.github.io/), Junchao Yuan, Chenyang Fu, Yuchen Wan, [Rong Xiao](https://ai.scu.edu.cn/info/1238/1163.htm), [Fabio Tosi](https://fabiotosi92.github.io/), [Matteo Poggi](https://mattpoggi.github.io/)
 
-Sichuan University 路 RAWMANTIC 路 Tianjin University 路 University of Electronic Science and Technology of China 路 University of Bologna
+Sichuan University · RAWMANTIC · Tianjin University · University of Electronic Science and Technology of China · University of Bologna
 
 [[Project Page](https://dyfffffer.github.io/mars/)] [[Demo](https://mars.raw3d.xyz/)] [[Model Checkpoint](https://huggingface.co/RawmanticAI/MARS1.0)] [[Dataset](https://github.com/Rawmantic/Dataset3D)] [[Official Website](https://raw3d.xyz/)] [[Citation](#citation)]
 
@@ -10,7 +10,7 @@ Sichuan University 路 RAWMANTIC 路 Tianjin University 路 University of Electr
 
 **MARS** is a promptable image segmentation model that turns positive point prompts into **visual correspondences**. Rather than using a point only as a location, MARS pairs its position with image features sampled at that location. A ViT jointly processes these visual prompts and image tokens, and a DPT head decodes the resulting features into an object mask. A frozen SAM image encoder supplies image features, while a convolutional feature-fusion branch preserves local RGB detail.
 
-MARS is trained on **MARSET**, a synthetic segmentation dataset with **1.04 million high-resolution images** and **34.33 million image鈥搈ask pairs**. Rendered images and masks are aligned at the pixel level, providing supervision for detailed boundaries, thin foreground structures, and interior openings. The project page shows how changing training data affects the predicted masks, alongside zero-shot, cross-domain, and one-shot evaluations.
+MARS is trained on **MARSET**, a synthetic segmentation dataset with **1.04 million high-resolution images** and **34.33 million image-mask pairs**. Rendered images and masks are aligned at the pixel level, providing supervision for detailed boundaries, thin foreground structures, and interior openings. The project page shows how changing training data affects the predicted masks, alongside zero-shot, cross-domain, and one-shot evaluations.
 
 ### Highlights
 
