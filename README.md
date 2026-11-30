@@ -2,15 +2,15 @@
 
 [Yufei Deng](https://dyfffffer.github.io/), [Youmin Zhang](https://youmi-zym.github.io/), Junchao Yuan, Chenyang Fu, Yuchen Wan, [Rong Xiao](https://ai.scu.edu.cn/info/1238/1163.htm), [Fabio Tosi](https://fabiotosi92.github.io/), [Matteo Poggi](https://mattpoggi.github.io/)
 
-Sichuan University · RAWMANTIC · Tianjin University · University of Electronic Science and Technology of China · University of Bologna
+Sichuan University 路 RAWMANTIC 路 Tianjin University 路 University of Electronic Science and Technology of China 路 University of Bologna
 
 [[Project Page](https://dyfffffer.github.io/mars/)] [[Demo](https://mars.raw3d.xyz/)] [[Model Checkpoint](https://huggingface.co/RawmanticAI/MARS1.0)] [[Dataset](https://github.com/Rawmantic/Dataset3D)] [[Official Website](https://raw3d.xyz/)] [[Citation](#citation)]
 
-![MARS architecture: frozen SAM image features, feature fusion, visual prompts, and a joint ViT-DPT decoder](https://dyfffffer.github.io/mars/assets/images/MARS.webp)
+![Visual comparison of SAM, HQ-SAM, and MARS](assets/teaser.png)
 
 **MARS** is a promptable image segmentation model that turns positive point prompts into **visual correspondences**. Rather than using a point only as a location, MARS pairs its position with image features sampled at that location. A ViT jointly processes these visual prompts and image tokens, and a DPT head decodes the resulting features into an object mask. A frozen SAM image encoder supplies image features, while a convolutional feature-fusion branch preserves local RGB detail.
 
-MARS is trained on **MARSET**, a synthetic segmentation dataset with **1.04 million high-resolution images** and **34.33 million image–mask pairs**. Rendered images and masks are aligned at the pixel level, providing supervision for detailed boundaries, thin foreground structures, and interior openings. The project page shows how changing training data affects the predicted masks, alongside zero-shot, cross-domain, and one-shot evaluations.
+MARS is trained on **MARSET**, a synthetic segmentation dataset with **1.04 million high-resolution images** and **34.33 million image鈥搈ask pairs**. Rendered images and masks are aligned at the pixel level, providing supervision for detailed boundaries, thin foreground structures, and interior openings. The project page shows how changing training data affects the predicted masks, alongside zero-shot, cross-domain, and one-shot evaluations.
 
 ### Highlights
 
@@ -121,6 +121,33 @@ The export creates `encoder.onnx` for image feature extraction and `decoder.onnx
 [Dataset repository](https://github.com/Rawmantic/Dataset3D)
 
 See the dataset repository for details and download instructions. The dataset is not required for single-image prediction.
+
+### Load MARSET Annotations
+
+Each MARSET `*_seg.npz` annotation stores a 2D integer instance map under the `seg` key. Zero is background; positive IDs identify separate object instances. The loader preserves the original shape, dtype, and IDs, including IDs greater than 255.
+
+From the project root, inspect an annotation with:
+
+```bash
+python -m scripts.load_marset path/to/00000000_seg.npz
+```
+
+The command prints the image dimensions, integer dtype, instance count, and positive instance IDs. It only requires NumPy and does not load the model or use a GPU.
+
+To read the instance map in Python:
+
+```python
+import numpy as np
+from scripts.load_marset import load_segmentation
+
+segmentation = load_segmentation("path/to/00000000_seg.npz")
+instance_ids = np.unique(segmentation)
+instance_ids = instance_ids[instance_ids > 0]
+if len(instance_ids) > 0:
+    mask = segmentation == instance_ids[0]
+```
+
+Select the ID of your target object to obtain its binary mask. Keep the instance map in its original integer dtype; converting it to `uint8` can change IDs greater than 255.
 
 ## License
 
